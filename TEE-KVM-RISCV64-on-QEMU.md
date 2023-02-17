@@ -1,3 +1,74 @@
+# Overview - Initial prototype
+
+```
+  +---U-mode--+ +-----VS-mode-----+ +-VS-mode-+
+  |           | |                 | |         |
+  |           | | +---VU-mode---+ | |         |
+  |   Salus   | | | VMM(kvmtool)| | |   TVM   |
+  | Delegated | | +-------------+ | |         |
+  |   Tasks   | |                 | |         |
+  |           | |    Host(linux)  | | (Linux) |
+  +-----------+ +-----------------+ +---------+
+        |                |               |
+   TBD syscall          SBI          SBI(TG-API)
+        |                |               |
+  +-------------HS-mode-----------------------+
+  |                    Salus                  |
+  +-------------------------------------------+
+                         |
+                        SBI
+                         |
+  +----------M-mode---------------------------+
+  |               Firmware(OpenSBI)           |
+  +-------------------------------------------+
+```
+
+### Firmware
+
+M-mode code.
+
+OpenSBI currently - boots the system, loads salus to memory and passes it the
+device tree.
+
+### Salus
+
+An HS-mode hypervisor responsible for:
+
+- starting the host and guests
+- manages stage-2 translations and IOMMU configuration for guest isolation
+- delegates some tasks such as attestation to u-mode helpers
+
+### Host
+
+Normally Linux with KVM support. This is the primary operating system for the device running in
+VS mode.
+
+Responsibilities:
+- Scheduling
+- Memory allocation (except memory kept by firmware and salus at boot)
+- Guest VM start/stop/scheduling via TEE API provided by salus
+- Device drivers and delegation
+
+#### VMM
+
+The virtual machine manager that runs in userspace of the host.
+
+- qemu, kvmtool or crosvm.
+- configures memory and devices for guests.
+- runs any virtualized or para virtualized devices.
+- runs guests with `vcpu_run`.
+
+### Guests
+
+VS-mode trusted operating systems started by the host.
+
+- Can run confidential or shared workloads.
+- Uses memory shared from or donated by the host
+- scheduled by the host
+- can start sub-guests
+
+# Setup
+
 Currently, we can boot RISC-V 64bit SMP Trusted VM using KVM as a host on Salus. We use QEMU as our development platform for RISC-V Confidential computing development. 
 
 To achieve this, we need following components:
@@ -91,7 +162,7 @@ make -j$(nproc)
 cd ..
 
 # Copy guest image and lkvm-tool to rootfs.
-sudo mkdir -p output/image/mount
+mkdir -p output/image/mount
 sudo mount output/images/rootfs.ext2 output/image/mount
 sudo cp linux/build/arch/riscv/boot/Image \
        kvmtool/lkvm-static \
