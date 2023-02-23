@@ -120,7 +120,7 @@ python3 build-firmware.py --input riscv-tee.json --output riscv-tee.bin
 cd -
 
 scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE \"riscv-tee.bin\"
-scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE_DIR \""$PWD"/linux/tools/device-authorize/\"
+scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE_DIR \""$PWD"/tools/device-authorize/\"
 
 make O=./build -j$(nproc)
 cd ..
