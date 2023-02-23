@@ -146,7 +146,7 @@ The above commands will install cross-compiled libfdt library at $SYSROOT/usr/li
 ## 4. Build KVMTOOL
 
 ```
-git clone -b dev/rkanwal/virtio_work git@github.com:rajnesh-kanwal/kvmtool.git
+git clone -b kvm_aptee_rfc git@github.com:rajnesh-kanwal/kvmtool.git
 cd kvmtool
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-linux-gnu-
@@ -159,7 +159,7 @@ The above commands will create `kvmtool/lkvm-static` which will be our user-spac
 ## 5. Build Host RootFS containing KVM RISC-V module, KVMTOOL and Guest Linux
 
 ```
-git clone -b salus-integration-2022.08.2 git@github.com:rivosinc/buildroot.git
+git clone -b kvm_aptee_rfc git@github.com:rivosinc/buildroot.git
 cd buildroot
 make qemu_riscv64_virt_min_defconfig
 make -j$(nproc)
