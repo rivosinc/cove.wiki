@@ -166,12 +166,12 @@ make -j$(nproc)
 cd ..
 
 # Copy guest image and lkvm-tool to rootfs.
-mkdir -p buildroot/output/image/mount
-sudo mount buildroot/output/images/rootfs.ext2 buildroot/output/image/mount
+mkdir -p buildroot/output/images/mount
+sudo mount buildroot/output/images/rootfs.ext2 buildroot/output/images/mount
 sudo cp linux/build/arch/riscv/boot/Image \
        kvmtool/lkvm-static \
-       buildroot/output/image/mount/root/
-sudo umount buildroot/output/image/mount
+       buildroot/output/images/mount/root/
+sudo umount buildroot/output/images/mount
 ```
 The above commands will create `output/images/rootfs.ext2` which will be our host rootfs containing kvmtool and Guest Kernel.
 
