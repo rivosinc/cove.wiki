@@ -177,11 +177,13 @@ The above commands will create `output/images/rootfs.ext2` which will be our hos
 
 ## 6. Build Salus and run KVM on QEMU
 ```
-git clone https://github.com/rivosinc/salus.git
-cd salus
+# Set up environment variables required by salus.
 export QEMU=$PWD/qemu/
 export LINUX=$PWD/linux/build/
 export BUILDROOT=$PWD/buildroot/
+
+git clone https://github.com/rivosinc/salus.git
+cd salus
 make run_buildroot
 ```
 
