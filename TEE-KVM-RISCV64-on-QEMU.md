@@ -125,9 +125,7 @@ scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE_DIR \""$PWD"
 make O=./build -j$(nproc)
 cd ..
 ```
-The above commands will create:
-1. `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel
-2. `build-riscv64/arch/riscv/kvm/kvm.ko` which will be our KVM RISC-V module
+The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel
 
 ## 3. Add libfdt library to CROSS_COMPILE SYSROOT directory
 
