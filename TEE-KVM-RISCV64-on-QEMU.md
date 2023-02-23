@@ -674,9 +674,9 @@ buildroot login:
 ```
 rkanwal@rkanwal-XPS-15-9520:~$ ssh -p 7722  root@localhost 
 root@localhost's password: 
-# ./lkvm-static run -c2 --console virtio --tee-vm  -p "console=hvc1 earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin" -k ./Image  --force-pci
-  # lkvm run -k ./Image -m 320 -c 2 --name guest-131
-[    0.000000] Linux version 6.2.0-rc1-00152-g7b41d0e3a9e4 (rkanwal@rkanwal-XPS-15-9520) (riscv64-linux-gnu-gcc (Ubuntu 9.4.0-1ubuntu1~20.04) 9.4.0, GNU ld (GNU Binutils for Ubuntu) 2.34) #13 SMP Fri Feb 17 13:24:43 GMT 2023
+# ./lkvm-static run -c2 --console virtio --tee-vm -p "earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin" -k ./Image --force-pci
+  # lkvm run -k ./Image -m 320 -c 2 --name guest-133
+[    0.000000] Linux version 6.2.0-rc1-00152-g7b41d0e3a9e4 (rkanwal@rkanwal-XPS-15-9520) (riscv64-linux-gnu-gcc (Ubuntu 9.4.0-1ubuntu1~20.04) 9.4.0, GNU ld (GNU Binutils for Ubuntu) 2.34) #165 SMP Thu Feb 23 20:21:58 GMT 2023
 [    0.000000] OF: fdt: Ignoring memory range 0x80000000 - 0x80200000
 [    0.000000] Machine model: linux,dummy-virt
 [    0.000000] SBI specification v1.0 detected
@@ -699,7 +699,7 @@ root@localhost's password:
 [    0.000000] riscv: ELF capabilities acdfim
 [    0.000000] percpu: Embedded 18 pages/cpu s36536 r8192 d29000 u73728
 [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 80136
-[    0.000000] Kernel command line:  console=hvc0 rw rootflags=trans=virtio,version=9p2000.L,cache=loose rootfstype=9p init=/virt/init  ip=dhcp console=hvc1 earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin
+[    0.000000] Kernel command line:  console=hvc0 rw rootflags=trans=virtio,version=9p2000.L,cache=loose rootfstype=9p init=/virt/init  ip=dhcp earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin
 [    0.000000] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
 [    0.000000] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
 [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
@@ -731,169 +731,182 @@ root@localhost's password:
 [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
 [    0.000000] riscv-timer: riscv_timer_init_dt: Registering clocksource cpuid [0] hartid [0]
 [    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
-[    0.000108] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
-[    0.025172] riscv-timer: Timer interrupt in S-mode is available via sstc extension
-[    0.065816] Console: colour dummy device 80x25
-[    4.410468] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
-[    4.426263] pid_max: default: 32768 minimum: 301
-[    4.435119] LSM: initializing lsm=capability,integrity
-[    4.447752] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
-[    4.460440] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
-[    4.589554] cblist_init_generic: Setting adjustable number of callback queues.
-[    4.601153] cblist_init_generic: Setting shift to 1 and lim to 1.
-[    4.614413] riscv: ELF compat mode supported
-[    4.618357] ASID allocator using 16 bits (65536 entries)
-[    4.641841] rcu: Hierarchical SRCU implementation.
-[    4.648621] rcu: 	Max phase no-delay instances is 1000.
-[    4.665888] EFI services will not be available.
-[    4.690397] smp: Bringing up secondary CPUs ...
-[    4.744138] smp: Brought up 1 node, 2 CPUs
-[    4.812530] devtmpfs: initialized
-[    4.858755] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
-[    4.888046] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
-[    4.918246] pinctrl core: initialized pinctrl subsystem
-[    4.951187] NET: Registered PF_NETLINK/PF_ROUTE protocol family
-[    4.976447] audit: initializing netlink subsys (disabled)
-[    5.030911] audit: type=2000 audit(0.408:1): state=initialized audit_enabled=0 res=1
-[    5.053503] cpuidle: using governor menu
-[    5.078030] da-firmware: Using firmware name riscv-tee.bin
-[    5.139194] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
-[    5.171056] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
-[    5.231100] iommu: Default domain type: Translated 
-[    5.245018] iommu: DMA domain TLB invalidation policy: strict mode 
-[    5.278564] SCSI subsystem initialized
-[    5.310474] usbcore: registered new interface driver usbfs
-[    5.326365] usbcore: registered new interface driver hub
-[    5.342091] usbcore: registered new device driver usb
-[    5.410989] vgaarb: loaded
-[    5.428827] clocksource: Switched to clocksource riscv_clocksource
-[   26.254280] NET: Registered PF_INET protocol family
-[   26.298259] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
-[   26.350972] tcp_listen_portaddr_hash hash table entries: 256 (order: 1, 8192 bytes, linear)
-[   26.378581] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
-[   26.398390] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
-[   26.433204] TCP bind hash table entries: 4096 (order: 6, 262144 bytes, linear)
-[   26.557616] TCP: Hash tables configured (established 4096 bind 4096)
-[   26.607942] UDP hash table entries: 256 (order: 2, 24576 bytes, linear)
-[   26.637845] UDP-Lite hash table entries: 256 (order: 2, 24576 bytes, linear)
-[   26.674206] NET: Registered PF_UNIX/PF_LOCAL protocol family
-[   26.767509] RPC: Registered named UNIX socket transport module.
-[   26.781992] RPC: Registered udp transport module.
-[   26.797247] RPC: Registered tcp transport module.
-[   26.813679] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[   26.835201] PCI: CLS 0 bytes, default 64
-[   26.861170] kvm [1]: hypervisor extension not available
-[   26.917386] workingset: timestamp_bits=46 max_order=16 bucket_order=0
-[   26.997789] NFS: Registering the id_resolver key type
-[   27.051432] hrtimer: interrupt took 39405700 ns
-[   27.078686] Key type id_resolver registered
-[   27.095001] Key type id_legacy registered
-[   27.107639] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
-[   27.130996] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
-[   27.161624] 9p: Installing v9fs 9p2000 file system support
-[   27.197052] NET: Registered PF_ALG protocol family
-[   27.221137] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
-[   27.245630] io scheduler mq-deadline registered
-[   27.260766] io scheduler kyber registered
-[   27.322355] pci-host-generic 30000000.pci: host bridge /smb/pci ranges:
-[   27.350731] pci-host-generic 30000000.pci:       IO 0x0000000000..0x000000ffff -> 0x0000000000
-[   27.379650] pci-host-generic 30000000.pci:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
-[   27.422923] pci-host-generic 30000000.pci: ECAM at [mem 0x30000000-0x3fffffff] for [bus 00-01]
-[   27.457030] pci-host-generic 30000000.pci: PCI host bridge to bus 0000:00
-[   27.482002] pci_bus 0000:00: root bus resource [bus 00-01]
-[   27.501390] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
-[   27.518994] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
-[   27.546623] pci 0000:00:00.0: [1af4:1049] type 00 class 0xff0000
-[   27.581470] pci 0000:00:00.0: reg 0x10: [io  0x6200-0x62ff]
-[   27.595953] pci 0000:00:00.0: reg 0x14: [mem 0x40000000-0x400000ff]
-[   27.612671] pci 0000:00:00.0: reg 0x18: [mem 0x40000400-0x400007ff]
-[   27.652886] pci 0000:00:01.0: [1af4:1049] type 00 class 0xff0000
-[   27.671674] pci 0000:00:01.0: reg 0x10: [io  0x6300-0x63ff]
-[   27.683627] pci 0000:00:01.0: reg 0x14: [mem 0x40000800-0x400008ff]
-[   27.699847] pci 0000:00:01.0: reg 0x18: [mem 0x40000c00-0x40000fff]
-[   27.734862] pci 0000:00:02.0: [1af4:1041] type 00 class 0x020000
-[   27.752602] pci 0000:00:02.0: reg 0x10: [io  0x6400-0x64ff]
-[   27.766440] pci 0000:00:02.0: reg 0x14: [mem 0x40001000-0x400010ff]
-[   27.782788] pci 0000:00:02.0: reg 0x18: [mem 0x40001400-0x400017ff]
-[   27.820384] pci 0000:00:03.0: [1af4:1043] type 00 class 0x078000
-[   27.837736] pci 0000:00:03.0: reg 0x10: [io  0x6500-0x65ff]
-[   27.850814] pci 0000:00:03.0: reg 0x14: [mem 0x40001800-0x400018ff]
-[   27.868714] pci 0000:00:03.0: reg 0x18: [mem 0x40001c00-0x40001fff]
-[   27.908705] pci 0000:00:00.0: BAR 2: assigned [mem 0x40000000-0x400003ff]
-[   27.924839] pci 0000:00:01.0: BAR 2: assigned [mem 0x40000400-0x400007ff]
-[   27.940745] pci 0000:00:02.0: BAR 2: assigned [mem 0x40000800-0x40000bff]
-[   27.957420] pci 0000:00:03.0: BAR 2: assigned [mem 0x40000c00-0x40000fff]
-[   27.972464] pci 0000:00:00.0: BAR 0: assigned [io  0x0100-0x01ff]
-[   27.986484] pci 0000:00:00.0: BAR 1: assigned [mem 0x40001000-0x400010ff]
-[   28.002734] pci 0000:00:01.0: BAR 0: assigned [io  0x0200-0x02ff]
-[   28.016918] pci 0000:00:01.0: BAR 1: assigned [mem 0x40001100-0x400011ff]
-[   28.035812] pci 0000:00:02.0: BAR 0: assigned [io  0x0300-0x03ff]
-[   28.057093] pci 0000:00:02.0: BAR 1: assigned [mem 0x40001200-0x400012ff]
-[   28.079594] pci 0000:00:03.0: BAR 0: assigned [io  0x0400-0x04ff]
-[   28.100515] pci 0000:00:03.0: BAR 1: assigned [mem 0x40001300-0x400013ff]
-[   28.124647] virtio-pci 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
-[   28.161516] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
-[   28.238806] virtio-pci 0000:00:02.0: of_irq_parse_pci: failed with rc=-22
-[   28.309047] virtio-pci 0000:00:03.0: of_irq_parse_pci: failed with rc=-22
-[   32.769397] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-[   32.814573] SuperH (H)SCI(F) driver initialized
-[   32.896791] software IO TLB: Memory encryption is active and system is using DMA bounce buffers
-[   33.048925] printk: console [hvc1] enabled
-[   33.062598] printk: bootconsole [sbi0] disabled
-[   34.433748] loop: module loaded
-[   35.870950] net eth0: Fail to set guest offload.
-  Warning: kvm__irq_line: Could not KVM_IRQ_LINE for irq 7
-
-[   35.877361] virtio_net virtio2 eth0: set_features() failed (-22); wanted 0x0000000000134829, left 0x0080000000134829
-[   35.931724] e1000e: Intel(R) PRO/1000 Network Driver
-[   35.934858] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
-[   36.186607] usbcore: registered new interface driver uas
-[   36.201665] usbcore: registered new interface driver usb-storage
-[   36.270517] mousedev: PS/2 mouse device common for all mice
-[   36.292739] sdhci: Secure Digital Host Controller Interface driver
-[   36.296471] sdhci: Copyright(c) Pierre Ossman
-[   36.299347] sdhci-pltfm: SDHCI platform and OF driver helper
-[   36.306370] usbcore: registered new interface driver usbhid
-[   36.309243] usbhid: USB HID core driver
-[   36.314332] NET: Registered PF_INET6 protocol family
-[   37.021208] Segment Routing with IPv6
-[   37.025712] In-situ OAM (IOAM) with IPv6
-[   37.034157] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
-[   37.051543] NET: Registered PF_PACKET protocol family
-[   37.061128] 9pnet: Installing 9P2000 support
-[   37.120749] Key type dns_resolver registered
-[   37.330981] debug_vm_pgtable: [debug_vm_pgtable         ]: Validating architecture page table helpers
-[   37.505316] Sending DHCP requests ., OK
-[   37.541521] IP-Config: Got DHCP answer from 192.168.33.1, my address is 192.168.33.15
-[   37.554580] IP-Config: Complete:
-[   37.557348]      device=eth0, hwaddr=02:15:15:15:15:15, ipaddr=192.168.33.15, mask=255.255.255.0, gw=192.168.33.1
-[   37.562518]      host=192.168.33.15, domain=, nis-domain=(none)
-[   37.567891]      bootserver=192.168.33.1, rootserver=0.0.0.0, rootpath=
-[   37.567943]      nameserver0=10.0.2.3
-[   37.616828] VFS: Mounted root (9p filesystem) on device 0:17.
-[   37.639997] devtmpfs: mounted
-[   37.675304] Freeing unused kernel image (initmem) memory: 2184K
-[   37.840726] Run /virt/init as init process
+[    0.000099] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
+[    0.013772] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.041129] Console: colour dummy device 80x25
+[    4.263483] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
+[    4.278102] pid_max: default: 32768 minimum: 301
+[    4.286478] LSM: initializing lsm=capability,integrity
+[    4.298007] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    4.310035] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    4.442577] cblist_init_generic: Setting adjustable number of callback queues.
+[    4.454634] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    4.467367] riscv: ELF compat mode supported
+[    4.471067] ASID allocator using 16 bits (65536 entries)
+[    4.495165] rcu: Hierarchical SRCU implementation.
+[    4.502259] rcu: 	Max phase no-delay instances is 1000.
+[    4.518001] EFI services will not be available.
+[    4.540955] smp: Bringing up secondary CPUs ...
+[    4.582281] smp: Brought up 1 node, 2 CPUs
+[    4.634098] devtmpfs: initialized
+[    4.667040] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    4.679787] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    4.696728] pinctrl core: initialized pinctrl subsystem
+[    4.720909] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    4.736561] audit: initializing netlink subsys (disabled)
+[    4.762826] audit: type=2000 audit(0.364:1): state=initialized audit_enabled=0 res=1
+[    4.802126] cpuidle: using governor menu
+[    4.813155] da-firmware: Using firmware name riscv-tee.bin
+[    4.854759] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    4.871230] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    4.922058] iommu: Default domain type: Translated 
+[    4.935164] iommu: DMA domain TLB invalidation policy: strict mode 
+[    4.968985] SCSI subsystem initialized
+[    4.993117] usbcore: registered new interface driver usbfs
+[    5.009383] usbcore: registered new interface driver hub
+[    5.025090] usbcore: registered new device driver usb
+[    5.076521] vgaarb: loaded
+[    5.089403] clocksource: Switched to clocksource riscv_clocksource
+[    8.854214] NET: Registered PF_INET protocol family
+[    8.885459] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    8.929088] tcp_listen_portaddr_hash hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    8.955971] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    8.979320] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    9.006888] TCP bind hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    9.077223] TCP: Hash tables configured (established 4096 bind 4096)
+[    9.107388] UDP hash table entries: 256 (order: 2, 24576 bytes, linear)
+[    9.132580] UDP-Lite hash table entries: 256 (order: 2, 24576 bytes, linear)
+[    9.158416] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    9.718869] RPC: Registered named UNIX socket transport module.
+[    9.735619] RPC: Registered udp transport module.
+[    9.748034] RPC: Registered tcp transport module.
+[    9.762572] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    9.780882] PCI: CLS 0 bytes, default 64
+[    9.793961] kvm [1]: hypervisor extension not available
+[   10.178913] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[   10.744462] NFS: Registering the id_resolver key type
+[   10.761108] Key type id_resolver registered
+[   10.772935] Key type id_legacy registered
+[   10.785921] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[   10.804528] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[   10.827835] 9p: Installing v9fs 9p2000 file system support
+[   10.850580] NET: Registered PF_ALG protocol family
+[   10.865934] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[   10.887984] io scheduler mq-deadline registered
+[   10.900810] io scheduler kyber registered
+[   11.246112] pci-host-generic 30000000.pci: host bridge /smb/pci ranges:
+[   11.266423] pci-host-generic 30000000.pci:       IO 0x0000000000..0x000000ffff -> 0x0000000000
+[   11.292075] pci-host-generic 30000000.pci:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[   11.319625] pci-host-generic 30000000.pci: ECAM at [mem 0x30000000-0x3fffffff] for [bus 00-01]
+[   11.348733] pci-host-generic 30000000.pci: PCI host bridge to bus 0000:00
+[   11.368560] pci_bus 0000:00: root bus resource [bus 00-01]
+[   11.385805] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[   11.402981] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[   11.428574] pci 0000:00:00.0: [1af4:1049] type 00 class 0xff0000
+[   11.453032] pci 0000:00:00.0: reg 0x10: [io  0x6200-0x62ff]
+[   11.471278] pci 0000:00:00.0: reg 0x14: [mem 0x40000000-0x400000ff]
+[   11.490042] pci 0000:00:00.0: reg 0x18: [mem 0x40000400-0x400007ff]
+[   11.531445] pci 0000:00:01.0: [1af4:1049] type 00 class 0xff0000
+[   11.552460] pci 0000:00:01.0: reg 0x10: [io  0x6300-0x63ff]
+[   11.570005] pci 0000:00:01.0: reg 0x14: [mem 0x40000800-0x400008ff]
+[   11.590070] pci 0000:00:01.0: reg 0x18: [mem 0x40000c00-0x40000fff]
+[   11.628774] pci 0000:00:02.0: [1af4:1041] type 00 class 0x020000
+[   11.648631] pci 0000:00:02.0: reg 0x10: [io  0x6400-0x64ff]
+[   11.666293] pci 0000:00:02.0: reg 0x14: [mem 0x40001000-0x400010ff]
+[   11.686137] pci 0000:00:02.0: reg 0x18: [mem 0x40001400-0x400017ff]
+[   11.724423] pci 0000:00:03.0: [1af4:1043] type 00 class 0x078000
+[   11.743410] pci 0000:00:03.0: reg 0x10: [io  0x6500-0x65ff]
+[   11.762507] pci 0000:00:03.0: reg 0x14: [mem 0x40001800-0x400018ff]
+[   11.781264] pci 0000:00:03.0: reg 0x18: [mem 0x40001c00-0x40001fff]
+[   11.824449] pci 0000:00:00.0: BAR 2: assigned [mem 0x40000000-0x400003ff]
+[   11.846032] pci 0000:00:01.0: BAR 2: assigned [mem 0x40000400-0x400007ff]
+[   11.865690] pci 0000:00:02.0: BAR 2: assigned [mem 0x40000800-0x40000bff]
+[   11.884737] pci 0000:00:03.0: BAR 2: assigned [mem 0x40000c00-0x40000fff]
+[   11.904662] pci 0000:00:00.0: BAR 0: assigned [io  0x0100-0x01ff]
+[   11.923743] pci 0000:00:00.0: BAR 1: assigned [mem 0x40001000-0x400010ff]
+[   11.943384] pci 0000:00:01.0: BAR 0: assigned [io  0x0200-0x02ff]
+[   11.962567] pci 0000:00:01.0: BAR 1: assigned [mem 0x40001100-0x400011ff]
+[   11.981858] pci 0000:00:02.0: BAR 0: assigned [io  0x0300-0x03ff]
+[   11.998922] pci 0000:00:02.0: BAR 1: assigned [mem 0x40001200-0x400012ff]
+[   12.018823] pci 0000:00:03.0: BAR 0: assigned [io  0x0400-0x04ff]
+[   12.036534] pci 0000:00:03.0: BAR 1: assigned [mem 0x40001300-0x400013ff]
+[   12.061918] virtio-pci 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[   12.101079] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[   12.134132] virtio-pci 0000:00:02.0: of_irq_parse_pci: failed with rc=-22
+[   12.167960] virtio-pci 0000:00:03.0: of_irq_parse_pci: failed with rc=-22
+[   12.696661] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[   12.726329] SuperH (H)SCI(F) driver initialized
+[   12.797220] software IO TLB: Memory encryption is active and system is using DMA bounce buffers
+[   13.131537] printk: console [hvc0] enabled
+[   13.143200] printk: bootconsole [sbi0] disabled
+[   14.010349] loop: module loaded
+[   14.787844] e1000e: Intel(R) PRO/1000 Network Driver
+[   14.793499] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[   15.335063] usbcore: registered new interface driver uas
+[   15.354772] usbcore: registered new interface driver usb-storage
+[   15.368790] mousedev: PS/2 mouse device common for all mice
+[   15.376101] sdhci: Secure Digital Host Controller Interface driver
+[   15.380144] sdhci: Copyright(c) Pierre Ossman
+[   15.383860] sdhci-pltfm: SDHCI platform and OF driver helper
+[   15.390373] usbcore: registered new interface driver usbhid
+[   15.393087] usbhid: USB HID core driver
+[   15.401068] NET: Registered PF_INET6 protocol family
+[   16.782257] Segment Routing with IPv6
+[   16.787347] In-situ OAM (IOAM) with IPv6
+[   16.797794] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[   16.812941] NET: Registered PF_PACKET protocol family
+[   16.819979] 9pnet: Installing 9P2000 support
+[   16.879626] Key type dns_resolver registered
+[   17.053819] debug_vm_pgtable: [debug_vm_pgtable         ]: Validating architecture page table helpers
+[   17.221906] Sending DHCP requests ., OK
+[   17.978012] IP-Config: Got DHCP answer from 192.168.33.1, my address is 192.168.33.15
+[   17.984647] IP-Config: Complete:
+[   17.989934]      device=eth0, hwaddr=02:15:15:15:15:15, ipaddr=192.168.33.15, mask=255.255.255.0, gw=192.168.33.1
+[   17.995574]      host=192.168.33.15, domain=, nis-domain=(none)
+[   17.999560]      bootserver=192.168.33.1, rootserver=0.0.0.0, rootpath=
+[   17.999620]      nameserver0=10.0.2.3
+[   20.742316] VFS: Mounted root (9p filesystem) on device 0:17.
+[   20.759148] devtmpfs: mounted
+[   20.795563] Freeing unused kernel image (initmem) memory: 2184K
+[   20.809427] Run /virt/init as init process
 Mounting...
-
 / # 
+/ # ifconfig 
+eth0      Link encap:Ethernet  HWaddr 02:15:15:15:15:15  
+          inet addr:192.168.33.15  Bcast:192.168.33.255  Mask:255.255.255.0
+          inet6 addr: fe80::15:15ff:fe15:1515/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:2 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:11 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1180 (1.1 KiB)  TX bytes:1906 (1.8 KiB)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
 / # cat /proc/interrupts 
            CPU0       CPU1       
- 10:       2222       2255  RISC-V INTC   5 Edge      riscv-timer
+ 10:       1528      10918  RISC-V INTC   5 Edge      riscv-timer
  11:          0          0  RISC-V IMSIC-PCI 49152 Edge      virtio3-config
- 12:         13          0  RISC-V IMSIC-PCI 49153 Edge      virtio3-input
+ 12:         16          0  RISC-V IMSIC-PCI 49153 Edge      virtio3-input
  13:          0          0  RISC-V IMSIC-PCI 49154 Edge      virtio3-output
  14:          0          0  RISC-V IMSIC-PCI 32768 Edge      virtio2-config
  15:          2          0  RISC-V IMSIC-PCI 32769 Edge      virtio2-input.0
- 16:         10          0  RISC-V IMSIC-PCI 32770 Edge      virtio2-output.0
+ 16:          7          0  RISC-V IMSIC-PCI 32770 Edge      virtio2-output.0
  17:          0          0  RISC-V IMSIC-PCI   0 Edge      virtio0-config
- 18:        333          0  RISC-V IMSIC-PCI   1 Edge      virtio0-requests
+ 18:        565          0  RISC-V IMSIC-PCI   1 Edge      virtio0-requests
  19:          0          0  RISC-V IMSIC-PCI 16384 Edge      virtio1-config
- 20:         92          0  RISC-V IMSIC-PCI 16385 Edge      virtio1-requests
-IPI0:         4         17  Rescheduling interrupts
-IPI1:       322       1799  Function call interrupts
+ 20:        169          0  RISC-V IMSIC-PCI 16385 Edge      virtio1-requests
+IPI0:        11         17  Rescheduling interrupts
+IPI1:       637        906  Function call interrupts
 IPI2:         0          0  CPU stop interrupts
 IPI3:         0          0  CPU stop (for crash dump) interrupts
 IPI4:         0          0  IRQ work interrupts
-IPI5:         0          0  Timer broadcast interrupts 
+IPI5:         0          0  Timer broadcast interrupts
 ```
