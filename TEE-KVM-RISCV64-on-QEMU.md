@@ -116,10 +116,10 @@ scripts/config --file build/.config --enable CONFIG_FW_LOADER
 
 # build dev auth firmware.
 cd ./tools/device-authorize/
-python3 build-firmware.py --input riscv-tee.json --output riscv-tee.bin
+python3 build-firmware.py --input riscv-cove.json --output riscv-cove.bin
 cd -
 
-scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE \"riscv-tee.bin\"
+scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE \"riscv-cove.bin\"
 scripts/config --file build/.config --set-val CONFIG_EXTRA_FIRMWARE_DIR \""$PWD"/tools/device-authorize/\"
 
 make O=./build -j$(nproc)
