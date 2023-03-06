@@ -107,8 +107,8 @@ export ARCH=riscv
 export CROSS_COMPILE=riscv64-linux-gnu-
 mkdir build
 make O=./build defconfig
-scripts/config --file build/.config --enable CONFIG_RISCV_TEE_VM
-scripts/config --file build/.config --enable CONFIG_RISCV_TRUSTED_VM
+scripts/config --file build/.config --enable CONFIG_RISCV_COVE_HOST
+scripts/config --file build/.config --enable CONFIG_RISCV_COVE_GUEST
 scripts/config --file build/.config --enable CONFIG_RISCV_SBI_V01
 scripts/config --file build/.config --enable CONFIG_KVM
 scripts/config --file build/.config --enable CONFIG_HVC_RISCV_SBI
