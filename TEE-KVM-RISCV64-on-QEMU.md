@@ -184,8 +184,7 @@ export BUILDROOT=$PWD/buildroot/
 
 git clone https://github.com/rivosinc/salus.git
 cd salus
-bazel build //:salus-all
-./scripts/run_buildroot.sh
+make run_buildroot
 ```
 
 Run Guest Linux using KVMTOOL. You will need to ssh into host with root:root at localhost:7722. HVC console doesn't support input for now.
