@@ -51,7 +51,7 @@ VS mode.
 Responsibilities:
 - Scheduling
 - Memory allocation (except memory kept by firmware and salus at boot)
-- Guest VM start/stop/scheduling via TEE TH-API provided by salus
+- Guest VM start/stop/scheduling via COVH API provided by salus
 - Device drivers and delegation
 
 #### VMM
