@@ -98,7 +98,7 @@ To achieve this, we need following components:
 ## 1. Build QEMU
 
 ```
-git clone -b salus-integration-10312022 --recurse-submodules -j8 https://github.com/rivosinc/qemu.git
+git clone -b cove-integration-03072023 --recurse-submodules -j8 https://github.com/rivosinc/qemu.git
 cd ./qemu
 mkdir build && cd ./build
 ../configure --target-list="riscv64-softmmu"
@@ -112,7 +112,7 @@ The above commands will create `./qemu/build/riscv64-softmmu/qemu-system-riscv64
 We can use same RISC-V 64bit Linux kernel as TVM and Host kernel so no need to compile them separately.
 
 ```
-git clone -b wip_kvm_aptee_guest_rfc git@github.com:atishp04/linux.git
+git clone -b cove-integration-03072023 git@github.com:rivosinc/linux.git
 cd linux
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-linux-gnu-
@@ -157,7 +157,7 @@ The above commands will install cross-compiled libfdt library at $SYSROOT/usr/li
 ## 4. Build KVMTOOL
 
 ```
-git clone -b kvm_aptee_rfc git@github.com:rivosinc/kvmtool.git
+git clone -b cove-integration-03072023 git@github.com:rivosinc/kvmtool.git
 cd kvmtool
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-linux-gnu-
@@ -170,7 +170,7 @@ The above commands will create `kvmtool/lkvm-static` which will be our user-spac
 ## 5. Build Host RootFS containing KVM RISC-V module, KVMTOOL and Guest Linux
 
 ```
-git clone -b kvm_aptee_rfc git@github.com:rivosinc/buildroot.git
+git clone -b cove-integration-03072023 git@github.com:rivosinc/buildroot.git
 cd buildroot
 make qemu_riscv64_virt_min_defconfig
 make -j$(nproc)
