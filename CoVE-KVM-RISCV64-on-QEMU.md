@@ -644,7 +644,7 @@ buildroot login:
 ```
 rkanwal@rkanwal-XPS-15-9520:~$ ssh -p 7722  root@localhost 
 root@localhost's password: 
-# ./lkvm-static run -c2 --console virtio --tee-vm -p "earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin" -k ./Image --force-pci
+# ./lkvm-static run -c2 --console virtio --cove-vm -p "earlycon=sbi console=hvc1"
   # lkvm run -k ./Image -m 320 -c 2 --name guest-133
 [    0.000000] Linux version 6.2.0-rc1-00152-g7b41d0e3a9e4 (rkanwal@rkanwal-XPS-15-9520) (riscv64-linux-gnu-gcc (Ubuntu 9.4.0-1ubuntu1~20.04) 9.4.0, GNU ld (GNU Binutils for Ubuntu) 2.34) #165 SMP Thu Feb 23 20:21:58 GMT 2023
 [    0.000000] OF: fdt: Ignoring memory range 0x80000000 - 0x80200000
@@ -669,7 +669,7 @@ root@localhost's password:
 [    0.000000] riscv: ELF capabilities acdfim
 [    0.000000] percpu: Embedded 18 pages/cpu s36536 r8192 d29000 u73728
 [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 80136
-[    0.000000] Kernel command line:  console=hvc0 rw rootflags=trans=virtio,version=9p2000.L,cache=loose rootfstype=9p init=/virt/init  ip=dhcp earlycon=sbi dev.authorize.all=false device.authorize.firmware=riscv-tee.bin
+[    0.000000] Kernel command line:  console=hvc0 rw rootflags=trans=virtio,version=9p2000.L,cache=loose rootfstype=9p init=/virt/init  ip=dhcp earlycon=sbi console=hvc1
 [    0.000000] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
 [    0.000000] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
 [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
