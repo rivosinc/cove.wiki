@@ -2,6 +2,8 @@
 
 This page contains the instructions on running a confidential guest running in CoVE with guest side without any device filtering for the guest.
 
+# Setup
+
 ### Firmware
 
 M-mode code.
@@ -12,47 +14,6 @@ loaded it and passes the device tree to Salus.
 The below instructions use OpenSBI inbuilt in Qemu. If OpenSBI needs to be
 built from scratch, fw_dynamic should be used for `-bios` argument in the qemu
 commandline.
-
-### Salus
-
-An HS-mode hypervisor responsible for:
-
-- starting the host and guests
-- manages stage-2 translations and IOMMU configuration for guest isolation
-- delegates some tasks such as attestation to u-mode helpers
-- measured by the trusted firmware/RoT
-
-### Host
-
-Normally Linux with KVM support. This is the primary operating system for the device running in
-VS mode.
-
-Responsibilities:
-- Scheduling
-- Memory allocation (except memory kept by firmware and salus at boot)
-- Guest VM start/stop/scheduling via COVH API provided by salus
-- Device drivers and delegation
-
-#### VMM
-
-The virtual machine manager that runs in userspace of the host.
-
-- qemu, kvmtool or crosvm.
-- configures memory and devices for guests.
-- runs any virtualized or para virtualized devices.
-- runs guests with `vcpu_run`.
-
-### Guests
-
-VS-mode trusted operating systems started by the host.
-
-- Can run confidential or shared workloads.
-- Uses memory shared from or donated by the host
-- scheduled by the host
-- can start sub-guests
-- Confidential guests use TG-API for salus/host services
-
-# Setup
 
 Currently, we can boot RISC-V 64bit SMP Trusted VM using KVM as a host on Salus. We use QEMU as our development platform for RISC-V Confidential computing development. 
 
