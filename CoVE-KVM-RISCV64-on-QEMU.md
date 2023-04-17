@@ -1,7 +1,6 @@
 # Overview
 
-This page contains the instructions on running a confidential guest running in CoVE with guest side device filtering enabled.
-The device filtering implementation is based TDX implementation.
+This page contains the instructions on running a confidential guest running in CoVE with guest side without any device filtering for the guest.
 
 ### Firmware
 
