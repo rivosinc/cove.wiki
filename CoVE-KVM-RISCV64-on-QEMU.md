@@ -123,7 +123,7 @@ Run Guest Linux using KVMTOOL. You will need to ssh into host with root:root at 
 ssh -p 7722  root@localhost
 root@localhost's password: root
 
-./lkvm-static run -c2 --console virtio --cove-vm -p "earlycon=sbi console=hvc1" -k ./Image
+./lkvm-static run -c2 --console virtio --cove-vm -p "earlycon=sbi console=hvc1" -k ./Image --virtio-transport=pci
 ```
 
 ## 7. Reference Host Bootlog
