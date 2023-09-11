@@ -27,7 +27,7 @@ To achieve this, we need following components:
 ## 1. Build QEMU
 
 ```
-git clone -b cove-integration --recurse-submodules -j8 https://github.com/rivosinc/qemu.git
+git clone -b cove-integration-03072023 --recurse-submodules -j8 https://github.com/rivosinc/qemu.git
 cd ./qemu
 mkdir build && cd ./build
 ../configure --target-list="riscv64-softmmu"
