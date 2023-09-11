@@ -41,7 +41,7 @@ The above commands will create `./qemu/build/riscv64-softmmu/qemu-system-riscv64
 We can use same RISC-V 64bit Linux kernel as TVM and Host kernel so no need to compile them separately.
 
 ```
-git clone -b cove-integration-03072023 git@github.com:rivosinc/linux.git
+git clone -b cove-integration git@github.com:rivosinc/linux.git
 cd linux
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-linux-gnu-
